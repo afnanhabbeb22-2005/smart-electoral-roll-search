@@ -1,0 +1,6 @@
+{
+  "name": "Elector Search System",
+  "description": "An advanced system to search, index, and translate scanned Kannada electoral roll voter records to English with Gemini AI OCR.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
