@@ -1,153 +1,292 @@
-# Smart Electoral Roll Search System (Hunsur 2002)
+# 🗳️ Smart Electoral Roll Search System (Hunsur 2002)
 
-An advanced, full-stack government electoral roll processing and search portal built to help officers quickly search, manage, and translate voter names from scanned Kannada electoral roll PDFs using English phonetic and fuzzy matching.
+An AI-powered, full-stack electoral roll search platform developed to help government officers quickly search and retrieve voter information from the **Hunsur Taluk (Mysuru District) 2002 Electoral Roll**. The system uses **Agentic AI**, **phonetic matching**, and **fuzzy search algorithms** to accurately locate voter records even when names are entered with different English spellings.
 
 ---
 
-## 🏛️ System Overview
+## 📖 Overview
 
-This system allows searching the **Hunsur Taluk (Mysuru District) 2002 Electoral Roll**. The original data is in Kannada, but government officers can query records in English. The application automatically matches English spelling queries to Kannada names using phonetics and fuzzy matching (Levenshtein Distance).
+The Smart Electoral Roll Search System digitizes and simplifies the process of searching electoral records. Instead of manually browsing through electoral roll PDFs, officers can instantly search voter information using English spellings, EPIC numbers, house numbers, villages, booth numbers, and other details.
 
-### 🔄 The OCR & Translation Pipeline
+The application intelligently matches English search queries with Kannada voter names using phonetic normalization and fuzzy matching, providing fast and accurate search results.
+
+---
+
+## 🤖 Agentic AI Workflow
 
 ```
-┌────────────────────────┐      ┌─────────────────────────┐      ┌────────────────────────┐
-│   Upload Kannada PDF   │ ───> │  Gemini 2.5 Visual OCR  │ ───> │  Translate & Structure │
-│  (Scanned Image/File)  │      │  (Read Kannada Text)    │      │  (JSON Array Output)   │
-└────────────────────────┘      └─────────────────────────┘      └────────────────────────┘
-                                                                              │
-                                                                              ▼
-┌────────────────────────┐      ┌─────────────────────────┐      ┌────────────────────────┐
-│  Rank Search Results   │ <─── │   Query Processing      │ <─── │  Store in SQLite DB   │
-│  (Lev-Distance & Phon) │      │   (Fuzzy / Phonetic)    │      │  (Indexed Fields)      │
-└────────────────────────┘      └─────────────────────────┘      └────────────────────────┘
+Officer Search Query
+        │
+        ▼
+┌──────────────────────────┐
+│      Agentic AI Layer    │
+│ Understands User Intent  │
+└─────────────┬────────────┘
+              │
+              ▼
+┌──────────────────────────┐
+│ Query Normalization      │
+│ Phonetic Matching        │
+│ Fuzzy Search Processing  │
+└─────────────┬────────────┘
+              │
+              ▼
+┌──────────────────────────┐
+│ SQLite Database Search   │
+│ Indexed Electoral Data   │
+└─────────────┬────────────┘
+              │
+              ▼
+┌──────────────────────────┐
+│ Ranked Search Results    │
+│ Complete Voter Details   │
+└──────────────────────────┘
 ```
 
 ---
 
-## 🚀 Key Features
+## 🚀 Features
 
-1. **Smart Transliterated Search**
-   - Fuzzy spelling tolerance (e.g., query `Puttagoda`, `Puttagowda` or `Puttagouda` all match `ಪುಟ್ಟಗೌಡ`).
-   - Standard prefix, suffix, and substring searches across names, father names, EPIC cards, and village.
-   - Built-in phonetic normalization.
+* 🔍 Smart voter search using English spellings.
+* 🤖 Agentic AI-assisted query processing.
+* 🔤 Phonetic normalization for Kannada names.
+* 🎯 Fuzzy matching using Levenshtein Distance.
+* 👤 Search by:
 
-2. **Advanced AI OCR Import**
-   - Drag-and-drop zone for uploading scanned Kannada electoral roll sheets.
-   - Automatically uses Gemini 2.5-flash to read handwritten or low-resolution Kannada text, preserve page layout, structure tables, and generate high-fidelity English transliterations.
+  * Voter Name
+  * Father's / Husband's Name
+  * EPIC Number
+  * House Number
+  * Village
+  * Booth Number
+  * Part Number
+* 📊 Analytics dashboard with elector statistics.
+* 👥 Role-based access control:
 
-3. **Analytics Dashboard**
-   - Visual charts (Recharts) detailing demographics, gender split ratios, and elector distribution by village.
-   - Real-time audit log tracking database actions and officer log-ins.
-
-4. **Multi-Role Officers Panel**
-   - **Admin**: Full access (PDF import, manual entry editing, deletions, DB backup download, run AI duplicate verification).
-   - **Data Entry Operator**: Edit and insert records manually.
-   - **Search User**: Fast read-only search operations.
-
-5. **Aesthetic Document Export**
-   - Instant voter slip printing with side-by-side Kannada and English profiles.
-   - Export filtered results directly to CSV or print view.
+  * Admin
+  * Data Entry Operator
+  * Search User
+* 📄 CSV export and printable voter details.
+* 📝 Audit logs for tracking user activity.
+* ⚡ High-speed indexed SQLite search.
 
 ---
 
-## 📁 Technical Architecture
+## 💡 Example Search
 
-- **Frontend**: React (v19), TypeScript, Tailwind CSS (v4), Lucide Icons, Recharts (Visual graphs)
-- **Backend**: Express (NodeJS), Multer (Multipart file streams)
-- **Database**: SQLite (Highly-indexed file storage for fast responses `< 30ms`)
-- **AI Engine**: Google Gemini API via `@google/genai` TypeScript SDK (OCR extraction, transliteration, duplicate detection)
+| User Search | Matched Kannada Name |
+| ----------- | -------------------- |
+| Puttagowda  | ಪುಟ್ಟಗೌಡ             |
+| Puttagouda  | ಪುಟ್ಟಗೌಡ             |
+| Puttagoda   | ಪುಟ್ಟಗೌಡ             |
+| Puttagowda  | ಪುಟ್ಟಗೌಡ             |
+
+The system automatically handles spelling variations and returns the correct voter record.
+
+---
+
+## 🏗️ System Architecture
+
+```
+React + TypeScript Frontend
+            │
+            ▼
+Express REST API
+            │
+            ▼
+Agentic AI Search Engine
+            │
+            ▼
+Phonetic & Fuzzy Matching
+            │
+            ▼
+SQLite Database
+            │
+            ▼
+Search Results Dashboard
+```
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology    | Purpose                     |
+| ------------- | --------------------------- |
+| React 19      | Frontend                    |
+| TypeScript    | Type Safety                 |
+| Tailwind CSS  | UI Styling                  |
+| Express.js    | Backend API                 |
+| SQLite        | Database                    |
+| Google Gemini | AI Reasoning                |
+| Agentic AI    | Intelligent Search Workflow |
+| Multer        | File Handling               |
+| Recharts      | Analytics Dashboard         |
 
 ---
 
 ## ⚡ Database Schema
 
-Our SQLite database includes the following tables:
+### electors
 
-### 1. `electors`
-Stores structured elector profiles. Highly indexed for speed.
-- `id`: INTEGER PRIMARY KEY AUTOINCREMENT
-- `serial_number`: INTEGER (Original roll index)
-- `house_number`: TEXT
-- `elector_name_kn`: TEXT (Original Kannada)
-- `elector_name_en`: TEXT (Transliterated English)
-- `elector_name_en_normalized`: TEXT (Phonetic key for fast fuzzy match)
-- `father_husband_name_kn`: TEXT
-- `father_husband_name_en`: TEXT
-- `gender`: TEXT
-- `age`: INTEGER
-- `epic_number`: TEXT UNIQUE
-- `village`: TEXT
-- `booth_number`: INTEGER
-- `polling_station`: TEXT
-- `part_number`: INTEGER
+* id
+* serial_number
+* house_number
+* elector_name_kn
+* elector_name_en
+* elector_name_en_normalized
+* father_husband_name_kn
+* father_husband_name_en
+* gender
+* age
+* epic_number
+* village
+* booth_number
+* polling_station
+* part_number
 
-### 2. `search_history`
-- `id`: INTEGER PRIMARY KEY AUTOINCREMENT
-- `query`: TEXT
-- `timestamp`: DATETIME
-- `results_count`: INTEGER
+### search_history
 
-### 3. `audit_logs`
-- `id`: INTEGER PRIMARY KEY AUTOINCREMENT
-- `action`: TEXT
-- `details`: TEXT
-- `user_role`: TEXT
-- `timestamp`: DATETIME
+* id
+* query
+* timestamp
+* results_count
 
----
+### audit_logs
 
-## 🔌 API Route Documentation
-
-### 🔓 Public Routes
-- `POST /api/auth/login`
-  - Body: `{ username, password }`
-  - Logs user in and yields a role configuration.
-- `GET /api/electors`
-  - Parameters: `query`, `village`, `booth`, `part`, `gender`, `age_min`, `age_max`, `house_number`, `epic_number`, `limit`, `offset`
-  - Returns paginated search matches.
-- `GET /api/electors/suggestions`
-  - Parameters: `query`
-  - Returns phonetic autocomplete list.
-- `GET /api/dashboard/stats`
-  - Returns chart data points, gender ratios, total electors, and audit trails.
-
-### 🔒 Secured Admin Routes
-- `POST /api/admin/upload-file` (requires scanned PDF/Image multipart upload)
-  - Processes visual OCR and populates records.
-- `POST /api/admin/electors`
-  - Manually registers an elector.
-- `PUT /api/admin/electors/:id`
-  - Modifies voter data.
-- `DELETE /api/admin/electors/:id`
-  - Removes voter records.
-- `POST /api/admin/detect-duplicates`
-  - Triggers Gemini analysis to list duplicate records.
-- `GET /api/admin/db-backup`
-  - Downloads the sqlite DB file.
+* id
+* action
+* details
+* user_role
+* timestamp
 
 ---
 
-## 🔧 Installation & Setup
+## 🔌 REST API
 
-1. **Clone the Repository**
-2. **Configure Environment Variables**
-   Create a `.env` file at the root:
-   ```env
-   GEMINI_API_KEY="YOUR_GOOGLE_GEMINI_API_KEY"
-   ```
-3. **Install Dependencies**
-   ```bash
-   npm install
-   ```
-4. **Run in Development Mode**
-   ```bash
-   npm run dev
-   ```
-   *The server mounts Vite in middleware mode. Go to `http://localhost:3000` to interact with the full-stack portal.*
+### Public APIs
 
-5. **Compile for Production Build**
-   ```bash
-   npm run build
-   npm start
-   ```
+```
+POST   /api/auth/login
+GET    /api/electors
+GET    /api/electors/suggestions
+GET    /api/dashboard/stats
+```
+
+### Admin APIs
+
+```
+POST   /api/admin/electors
+PUT    /api/admin/electors/:id
+DELETE /api/admin/electors/:id
+POST   /api/admin/detect-duplicates
+GET    /api/admin/db-backup
+```
+
+---
+
+## ⚡ Performance
+
+* Search response time: **<30 ms**
+* Indexed SQLite database
+* Optimized fuzzy matching
+* Fast phonetic search
+* Lightweight full-stack architecture
+
+---
+
+## 🔒 Security
+
+* Role-Based Access Control
+* Admin Authentication
+* Secure API Endpoints
+* Audit Logging
+* Input Validation
+
+---
+
+## 📂 Project Structure
+
+```
+smart-electoral-roll-search/
+
+├── client/
+├── server/
+├── database/
+├── routes/
+├── controllers/
+├── middleware/
+├── services/
+├── utils/
+├── README.md
+└── package.json
+```
+
+---
+
+## ⚙️ Installation
+
+### Clone Repository
+
+```bash
+git clone https://github.com/your-username/smart-electoral-roll-search.git
+```
+
+### Install Dependencies
+
+```bash
+npm install
+```
+
+### Configure Environment Variables
+
+Create a `.env` file:
+
+```env
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+```
+
+### Run Development Server
+
+```bash
+npm run dev
+```
+
+Visit:
+
+```
+http://localhost:3000
+```
+
+### Production
+
+```bash
+npm run build
+npm start
+```
+
+---
+
+## 🚀 Future Enhancements
+
+* Multi-language search support
+* Advanced AI ranking
+* District-wide electoral roll integration
+* Cloud deployment
+* OCR-based electoral roll import
+* Voice-based voter search
+* AI duplicate record detection improvements
+
+---
+
+## 👨‍💻 Developer
+
+**Afnan Habeeb**
+
+AI & ML Student
+Maharaja Institute of Technology Mysore
+
+---
+
+## 📄 License
+
+This project is developed for educational and research purposes.
